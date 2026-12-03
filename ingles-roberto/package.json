@@ -1,0 +1,10 @@
+{
+  "name": "aula-puerto-rey-ingles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generadores de documentos del área de inglés (plan de área, planeaciones, proyecto, Anexo 5)",
+  "scripts": {
+    "todo": "mkdir -p salida/2_PLANEACION_CLASES salida/5_EVALUACION && node plan.js salida/1_PLAN_DE_AREA.docx && node clases.js salida/2_PLANEACION_CLASES && node proyecto.js salida/3_PROYECTO_ENGLISH_DAY.docx && node planeaciones.js salida/4_SECUENCIAS_DIDACTICAS.docx && node anexo5.js salida/5_EVALUACION/ANEXO_5.docx"
+  },
+  "dependencies": { "docx": "^9.0.0" }
+}

@@ -1,0 +1,9 @@
+# Datos reales y materiales institucionales: NUNCA al repositorio
+config.json
+assets/
+salida/
+*.docx
+*.xlsx
+*.pdf
+*PRIVADO*
+node_modules/
