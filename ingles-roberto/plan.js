@@ -1,11 +1,16 @@
 const L = require('./lib');
 const G = require('./grados');
-const { P, C, H1, H2, H3, B, N, BR, SP, table } = L;
+const { P, C, H3, B, N, BR, SP, table } = L;
 
 const ch = [];
+// Registro de capítulos para reutilizarlos en el documento integrado (final.js)
+const caps = [];
+const RN = t => (global.PLAN_RENAME && global.PLAN_RENAME(t)) || t;
+const H1 = t => { caps.push({ t, i: ch.length }); return L.H1(RN(t)); };
+const H2 = t => L.H2(RN(t));
 const add = (...x) => x.flat().forEach(e => ch.push(e));
 
-add(L.portada("PLAN DE ÁREA", "HUMANIDADES – IDIOMA EXTRANJERO: INGLÉS"));
+add(L.portada("PLAN DE ÁREA", "HUMANIDADES – IDIOMA EXTRANJERO: INGLÉS", null));
 
 // ÍNDICE
 add(H1("ÍNDICE"));
@@ -16,7 +21,7 @@ add(H1("ÍNDICE"));
  "Competencias básicas", "Derechos Básicos de Aprendizaje (DBA)", "Diseño curricular: mallas por grado y periodo",
  "Metodología", "Recursos y ambientes de aprendizaje", "Intensidad horaria", "Evaluación",
  "Proyectos transversales y articulación con otras áreas", "Planes de apoyo, nivelación y profundización",
- "Atención a la diversidad e inclusión", "Cronograma general 2026", "Bibliografía y webgrafía"
+ "Atención a la diversidad e inclusión", "Cronograma general del año lectivo", "Bibliografía y webgrafía"
 ].forEach((t, i) => add(P(`${i + 1}. ${t}`, { after: 40, align: 0 })));
 add(BR());
 
@@ -32,7 +37,7 @@ add(table(null, [
  ["Rectora / Coordinación", `${L.CFG.directivos.rector} / ${L.CFG.directivos.coordinador}`],
  ["Área", "Humanidades – Idioma Extranjero: Inglés"],
  ["Docente responsable", `${L.CFG.docente.nombre} – ${L.CFG.docente.titulo}`],
- ["Año lectivo", "2026 – tres (3) periodos académicos"],
+ ["Organización del año lectivo", "Tres (3) periodos académicos por año, según el calendario de la Secretaría de Educación Distrital"],
  ["Enfoque pedagógico del área", "Comunicativo, por competencias, con perspectiva etnoeducativa afrocaribe e intercultural"],
  ["Articulación PEI", "Enfoque diferencial afrocolombiano – Cátedra de Estudios Afrocolombianos"],
 ], [1, 3], { firstBold: true }));
@@ -42,7 +47,7 @@ add(H1("2. INTRODUCCIÓN"));
 add(P("En la era de la globalización el inglés se ha consolidado como lengua franca de la ciencia, la tecnología, el comercio, el turismo y la cultura. Su dominio ya no es un lujo sino una necesidad: amplía las oportunidades académicas y laborales de los jóvenes y les permite comunicarse con personas de otras culturas, comprender el mundo y dar a conocer el propio."));
 add(P("La educación avanza de la mano con el desarrollo de la sociedad. El contexto actual se caracteriza por la comunicación intercultural, el ritmo creciente de los avances científicos y tecnológicos y los procesos de internacionalización. Por ello, el Ministerio de Educación Nacional (MEN) establece la enseñanza de una lengua extranjera como área obligatoria (Ley 115 de 1994, art. 21 y 23) y, mediante la Ley 1651 de 2013 (Ley de Bilingüismo) y el Programa Nacional de Bilingüismo, orienta a las instituciones para que los estudiantes alcancen niveles de desempeño comunicativo acordes con el Marco Común Europeo de Referencia (MCER)."));
 add(P("La lengua posibilita en el educando el desarrollo de habilidades de pensamiento como deducir, argumentar, abstraer, comprender, memorizar y expresar ideas, sentimientos y deseos. Como instrumento de conocimiento, media en la adquisición de saberes de todas las áreas y en la formación de valores, actitudes y destrezas; como instrumento de socialización, facilita la integración del individuo en la sociedad."));
-add(P("El presente Plan de Área de Inglés 2026 de la Institución Educativa Puerto Rey se fundamenta en los Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (Guía 22, MEN 2006), los Derechos Básicos de Aprendizaje (DBA) de inglés y el Currículo Sugerido de Inglés (MEN 2016 y 2018). Desarrolla las competencias **lingüística, pragmática y sociolingüística** a través de las cuatro habilidades —**Listening, Reading, Writing y Speaking**— e incorpora de manera transversal el **enfoque etnoeducativo afrocaribe**, de modo que el inglés sea una herramienta para documentar, narrar y difundir la historia, la música, la danza, la gastronomía y las tradiciones de la comunidad de Puerto Rey."));
+add(P("El presente Plan de Área de Inglés de la Institución Educativa Puerto Rey se fundamenta en los Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (Guía 22, MEN 2006), los Derechos Básicos de Aprendizaje (DBA) de inglés y el Currículo Sugerido de Inglés (MEN 2016 y 2018). Desarrolla las competencias **lingüística, pragmática y sociolingüística** a través de las cuatro habilidades —**Listening, Reading, Writing y Speaking**— e incorpora de manera transversal el **enfoque etnoeducativo afrocaribe**, de modo que el inglés sea una herramienta para documentar, narrar y difundir la historia, la música, la danza, la gastronomía y las tradiciones de la comunidad de Puerto Rey."));
 add(P("El estudio del inglés es además indispensable para la prueba de Estado Saber 11, que evalúa el componente de inglés, y para las oportunidades laborales y de estudio que ofrece Cartagena, una de las principales ciudades turísticas del país, con La Boquilla y la zona norte como destinos de visitantes nacionales y extranjeros."));
 
 // 3
@@ -66,7 +71,7 @@ add(H2("4.2 Objetivos específicos"));
  "Formar actitudes de respeto, tolerancia y valoración de la diversidad cultural propia y de otros pueblos.",
 ].forEach(t => add(N(t)));
 add(H2("4.3 Metas de aprendizaje por nivel (Guía 22 – MCER)"));
-add(table(["Grados", "Nivel MCER", "Denominación MEN", "Meta para 2026 en la IE Puerto Rey"], [
+add(table(["Grados", "Nivel MCER", "Denominación MEN", "Meta anual en la IE Puerto Rey"], [
  ["Preescolar (Transición)", "Pre-A1", "Sensibilización", "Reconoce y responde a saludos, instrucciones, canciones y vocabulario básico de su entorno."],
  ["1° a 3°", "A1", "Principiante", "Comprende y usa expresiones cotidianas y frases muy básicas sobre sí mismo, su familia y su entorno."],
  ["4° a 5°", "A2.1", "Básico 1", "Comprende frases y expresiones frecuentes; intercambia información sencilla sobre temas conocidos."],
@@ -74,7 +79,7 @@ add(table(["Grados", "Nivel MCER", "Denominación MEN", "Meta para 2026 en la IE
  ["8° a 9°", "B1.1", "Pre-intermedio 1", "Comprende las ideas principales de textos claros; narra experiencias y expresa opiniones sencillas."],
  ["10° a 11°", "B1.2", "Pre-intermedio 2", "Produce textos sencillos y coherentes; argumenta y defiende ideas sobre temas conocidos."],
 ], [1.2, 1, 1.4, 5]));
-add(P("**Meta institucional 2026 (Saber 11):** reducir el porcentaje de estudiantes en nivel A- y aumentar el porcentaje en A1 y A2 respecto a los resultados de 2025. [Completar con los porcentajes reales del reporte de resultados institucional del ICFES]."));
+add(P("**Meta institucional anual (Saber 11):** reducir el porcentaje de estudiantes en nivel A- y aumentar el porcentaje en A1 y A2 respecto a los resultados del año anterior. [Completar con los porcentajes reales del reporte de resultados institucional del ICFES]."));
 
 // 5
 add(H1("5. MARCO LEGAL"));
@@ -92,7 +97,7 @@ add(table(["Norma", "Aspecto que regula para el área de inglés"], [
  ["Guía 22 (MEN, 2006)", "Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés. Adopta el MCER como referente (adoptado por el MEN desde 2004)."],
  ["Currículo Sugerido de Inglés y DBA (MEN, 2016) – grados 6° a 11°", "Mallas de aprendizaje, Derechos Básicos de Aprendizaje y módulos temáticos (Democracia y paz, Salud, Sostenibilidad, Globalización)."],
  ["Currículo Sugerido de Inglés Transición a 5° (MEN, 2018)", "Orientaciones, principios pedagógicos y DBA de inglés para preescolar y primaria."],
- ["Plan Nacional Decenal de Educación 2016–2026", "Lineamientos de calidad, equidad y pertinencia; 2026 es el año de cierre del plan."],
+ ["Plan Nacional Decenal de Educación 2016–2026", "Lineamientos de calidad, equidad y pertinencia. Al terminar su vigencia se aplica el plan decenal que lo reemplace."],
  ["Lineamientos Curriculares de Idiomas Extranjeros (MEN, 1999)", "Fundamentos del enfoque comunicativo y de la competencia comunicativa."],
  ["PEI y SIEE de la Institución Educativa Puerto Rey", "Horizonte institucional, enfoque diferencial afrocolombiano, escala de valoración y criterios de promoción."],
 ], [2, 5]));
@@ -264,7 +269,7 @@ add(table(["Grado", "Derechos Básicos de Aprendizaje"], Object.entries(dba).map
 // 15 Mallas
 add(BR());
 add(H1("15. DISEÑO CURRICULAR: MALLAS POR GRADO Y PERIODO"));
-add(P("Las mallas organizan para cada grado los tres periodos académicos de 2026. Cada periodo integra el DBA y el estándar priorizados, los contenidos gramaticales y de vocabulario, el componente etnocultural afrocaribe, los desempeños (saber, hacer, ser) y las evidencias de aprendizaje. Al final de cada periodo se socializa un producto en inglés; el tercer periodo culmina con el **English Day institucional**."));
+add(P("Las mallas organizan para cada grado los tres periodos académicos del año lectivo. Cada periodo integra el DBA y el estándar priorizados, los contenidos gramaticales y de vocabulario, el componente etnocultural afrocaribe, los desempeños (saber, hacer, ser) y las evidencias de aprendizaje. Al final de cada periodo se socializa un producto en inglés; el tercer periodo culmina con el **English Day institucional**."));
 const filas = [["Unidad / eje temático", "u"], ["DBA", "dba"], ["Estándar", "est"], ["Gramática (Language focus)", "gram"], ["Vocabulario", "voc"], ["Componente etnocultural afrocaribe", "etno"], ["Desempeño – Saber (cognitivo)", "saber"], ["Desempeño – Hacer (procedimental)", "hacer"], ["Desempeño – Ser (actitudinal)", "ser"], ["Evidencias de aprendizaje", "evid"]];
 G.forEach((g, i) => {
   if (i > 0) add(BR());
@@ -315,7 +320,7 @@ add(H1("18. INTENSIDAD HORARIA"));
 add(table(["Nivel / grados", "Horas semanales", "Semanas lectivas", "Horas anuales"], [
  ["Preescolar (Transición)", "1", "40", "40"], ["Primaria (1° a 5°)", "2", "40", "80"], ["Secundaria (6° a 9°)", "3", "40", "120"], ["Media (10° y 11°)", "3", "40", "120"],
 ], [2, 1, 1, 1]));
-add(P("Nota: ajustar estas cifras al plan de estudios aprobado por el Consejo Directivo para 2026. El año lectivo comprende 40 semanas de trabajo académico distribuidas en tres periodos según el calendario académico de la Secretaría de Educación Distrital de Cartagena."));
+add(P("Nota: ajustar estas cifras al plan de estudios aprobado por el Consejo Directivo para cada año lectivo. El año lectivo comprende 40 semanas de trabajo académico distribuidas en tres periodos según el calendario académico de la Secretaría de Educación Distrital de Cartagena."));
 
 // 19
 add(H1("19. EVALUACIÓN"));
@@ -332,12 +337,12 @@ add(table(["Dimensión", "Qué se evalúa", "Instrumentos", "%"], [
 add(P("Nota: ajustar los porcentajes a lo establecido en el SIEE de la institución."));
 add(H2("19.3 Escala de valoración (Decreto 1290 de 2009)"));
 add(table(["Desempeño", "Rango", "Descripción en el área"], [
- ["Superior", "4.6 – 5.0", "Comunica con fluidez y precisión para su nivel, supera los desempeños propuestos y lidera proyectos."],
- ["Alto", "4.0 – 4.5", "Alcanza todos los desempeños con pocos errores que no impiden la comunicación."],
- ["Básico", "3.0 – 3.9", "Alcanza los desempeños mínimos con apoyo del docente o de modelos."],
- ["Bajo", "1.0 – 2.9", "No alcanza los desempeños mínimos; requiere plan de apoyo."],
+ ["Superior", "4.5 – 5.0", "Comunica con fluidez y precisión para su nivel, supera los desempeños propuestos y lidera proyectos."],
+ ["Alto", "4.0 – 4.49", "Alcanza todos los desempeños con pocos errores que no impiden la comunicación."],
+ ["Básico", "3.0 – 3.99", "Alcanza los desempeños mínimos con apoyo del docente o de modelos."],
+ ["Bajo", "1.0 – 2.99", "No alcanza los desempeños mínimos; requiere plan de apoyo."],
 ], [1, 1, 5]));
-add(P("Rangos de referencia: verificar con la escala aprobada en el SIEE."));
+add(P("Escala del SIEE de la Institución Educativa Puerto Rey: Superior 4.5–5.0, Alto 4.0–4.49, Básico 3.0–3.99 y Bajo 1.0–2.99. Los informes de periodo tienen un peso de 35 % para el primero y el segundo periodo y de 30 % para el tercero."));
 add(H2("19.4 Rúbrica general de producción oral (Speaking)"));
 add(table(["Criterio", "Superior (5)", "Alto (4)", "Básico (3)", "Bajo (2)"], [
  ["Fluidez", "Habla con naturalidad y pocas pausas", "Algunas pausas que no afectan", "Pausas frecuentes, se apoya en notas", "Lee o no logra expresarse"],
@@ -387,13 +392,13 @@ add(P("En cumplimiento del Decreto 1421 de 2017, el área implementa los ajustes
 ["**Múltiples formas de representación:** imágenes, gestos, objetos reales, audio, video y subtítulos.", "**Múltiples formas de acción y expresión:** el estudiante puede demostrar lo aprendido dibujando, señalando, dramatizando, grabando o escribiendo.", "**Múltiples formas de implicación:** temas cercanos a su cultura, trabajo en parejas, retos graduados y refuerzo positivo.", "Evaluación flexible: más tiempo, instrucciones simplificadas, menos ítems y apoyo visual.", "Reconocimiento del habla y la cultura propia del estudiante como punto de partida."].forEach(t => add(B(t)));
 
 // 23
-add(H1("23. CRONOGRAMA GENERAL 2026"));
+add(H1("23. CRONOGRAMA GENERAL DEL AÑO LECTIVO"));
 add(table(["Periodo", "Duración aproximada", "Actividades clave del área"], [
  ["I Periodo", "Semanas 1 a 13", "Diagnóstico; unidad 1 en todos los grados; proyecto 1 (identidad y territorio); simulacro Saber 11 diagnóstico (11°)."],
  ["II Periodo", "Semanas 14 a 26", "Unidad 2; proyecto 2 (salud, oficios, música y gastronomía); taller Saber 11; mitad de año: comisión de evaluación."],
  ["III Periodo", "Semanas 27 a 40", "Unidad 3; proyecto 3 (patrimonio y sostenibilidad); ENGLISH DAY institucional; planes de apoyo finales; informe final."],
 ], [1, 1.5, 5], { firstBold: true }));
-add(P("Las fechas exactas se ajustan al calendario académico 2026 expedido por la Secretaría de Educación Distrital de Cartagena."));
+add(P("Las fechas exactas se ajustan al calendario académico de cada año expedido por la Secretaría de Educación Distrital de Cartagena."));
 
 // 24
 add(H1("24. BIBLIOGRAFÍA Y WEBGRAFÍA"));
@@ -424,4 +429,5 @@ add(H2("Webgrafía"));
 add(SP(), SP());
 add(table(null, [[["", "", "________________________________", `**${L.DOC}**`, `Docente de Inglés – ${L.CFG.docente.titulo}`], ["", "", "________________________________", "**Vo. Bo. Coordinación Académica**", `${L.CFG.directivos.coordinador} – IE Puerto Rey`]]], [1, 1]));
 
-L.save(L.makeDoc("Plan de Área de Inglés", ch), process.argv[2]);
+if (require.main === module) L.save(L.makeDoc("Plan de Área de Inglés", ch), process.argv[2]);
+module.exports = { ch, caps };

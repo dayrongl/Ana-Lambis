@@ -53,13 +53,13 @@ function sesiones(c) {
 function rubrica(c) {
   const W = L.CW - 260, w = [0.2, 0.8].map(x => Math.round(W * x)); w[1] = W - w[0];
   const R = [
-    ["Superior (4.6 – 5.0)", `Comprende completamente la lectura, usa con precisión ${c.eje.toLowerCase()} y produce un texto oral y escrito claro, coherente y contextualizado en su comunidad, con muy pocos errores. Participa con liderazgo y respeto.`],
-    ["Alto (4.0 – 4.5)", "Comprende la mayor parte de la información, usa adecuadamente las estructuras con errores menores que no impiden la comunicación y cumple todos los criterios de la producción."],
-    ["Básico (3.0 – 3.9)", "Comprende información literal con apoyo; usa las estructuras con errores frecuentes; su producción es corta pero comunica la idea principal. Requiere acompañamiento."],
-    ["Bajo (1.0 – 2.9)", "Presenta dificultades para comprender y producir; no alcanza los criterios mínimos. Debe desarrollar el plan de apoyo y la recuperación."],
+    ["Superior (4.5 – 5.0)", `Comprende completamente la lectura, usa con precisión ${c.eje.toLowerCase()} y produce un texto oral y escrito claro, coherente y contextualizado en su comunidad, con muy pocos errores. Participa con liderazgo y respeto.`],
+    ["Alto (4.0 – 4.49)", "Comprende la mayor parte de la información, usa adecuadamente las estructuras con errores menores que no impiden la comunicación y cumple todos los criterios de la producción."],
+    ["Básico (3.0 – 3.99)", "Comprende información literal con apoyo; usa las estructuras con errores frecuentes; su producción es corta pero comunica la idea principal. Requiere acompañamiento."],
+    ["Bajo (1.0 – 2.99)", "Presenta dificultades para comprender y producir; no alcanza los criterios mínimos. Debe desarrollar el plan de apoyo y la recuperación."],
   ];
   return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: w, rows: [
-    new TableRow({ children: ["Desempeño", "Descriptor (escala nacional, Decreto 1290 de 2009 – ajustar al SIEE institucional)"].map((h, j) => cell(h, w[j], { bold: true, fill: VERDE_CLARO, align: AlignmentType.CENTER, size: 18 })) }),
+    new TableRow({ children: ["Desempeño", "Descriptor (escala del SIEE institucional, Decreto 1290 de 2009)"].map((h, j) => cell(h, w[j], { bold: true, fill: VERDE_CLARO, align: AlignmentType.CENTER, size: 18 })) }),
     ...R.map(r => new TableRow({ children: [cell(r[0], w[0], { bold: true, size: 18 }), cell(r[1], w[1], { size: 18 })] })),
   ] });
 }

@@ -81,10 +81,8 @@ function membrete(total) {
   ] })] });
 }
 
-function makeDoc(title, children) {
-  return new d.Document({
-    creator: DOC, title,
-    styles: {
+const STYLE_OPTS = {
+  styles: {
       default: { document: { run: { font: FONT, size: 22 } } },
       paragraphStyles: [
         { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 30, bold: true, color: AZUL }, paragraph: { spacing: { before: 300, after: 160 }, keepNext: true, outlineLevel: 0 } },
@@ -98,16 +96,22 @@ function makeDoc(title, children) {
         { level: 1, format: LevelFormat.BULLET, text: "◦", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 1080, hanging: 270 } } } }] },
       { reference: "num", levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 360 } } } }] },
     ]},
+};
+
+function makeDoc(title, children) {
+  return new d.Document({
+    creator: DOC, title,
+    ...STYLE_OPTS,
     sections: [{
       properties: { page: { size: LANDSCAPE ? { width: PAGE_W, height: PAGE_H, orientation: PageOrientation.LANDSCAPE } : { width: PAGE_W, height: PAGE_H }, margin: { top: 1900, bottom: MARG, left: MARG, right: MARG, header: 500 } } },
-      headers: { default: new Header({ children: [membrete(CW), new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 40, after: 0 }, children: [new TextRun({ text: `${title} · 2026`, font: FONT, size: 14, color: "595959" })] })] }) },
+      headers: { default: new Header({ children: [membrete(CW), new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 40, after: 0 }, children: [new TextRun({ text: `${title}`, font: FONT, size: 14, color: "595959" })] })] }) },
       footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `Docente: ${DOC} · Página `, font: FONT, size: 16, color: "595959" }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: "595959" })] })] }) },
       children,
     }],
   });
 }
 
-function portada(titulo, subtitulo) {
+function portada(titulo, subtitulo, anio = '2026') {
   return [
     ...(fs.existsSync(LOGO) ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [new d.ImageRun({ type: 'png', data: fs.readFileSync(LOGO), transformation: { width: 120, height: 128 } })] })] : []),
     C(INST, { bold: true, size: 32, color: VERDE_OSC }),
@@ -123,9 +127,28 @@ function portada(titulo, subtitulo) {
     C(CFG.docente.titulo, { size: 22 }),
     SP(),
     C("Niveles: Preescolar (Transición), Básica Primaria, Básica Secundaria y Media", { size: 22 }),
-    C("Año lectivo 2026", { bold: true, size: 26 }),
+    ...(anio ? [C(`Año lectivo ${anio}`, { bold: true, size: 26 })] : []),
     BR(),
   ];
+}
+
+
+// Documento con varias secciones (vertical/horizontal) y encabezado/pie personalizados
+// secs: [{ landscape: bool, children: [...] }]; header(total) y footer() devuelven arrays de elementos
+function makeDocMulti(title, secs, header, footer) {
+  return new d.Document({
+    creator: DOC, title,
+    ...STYLE_OPTS,
+    sections: secs.map(s => {
+      const cw = (s.landscape ? PAGE_H : PAGE_W) - 2 * MARG;
+      return {
+        properties: { page: { size: s.landscape ? { width: PAGE_W, height: PAGE_H, orientation: PageOrientation.LANDSCAPE } : { width: PAGE_W, height: PAGE_H }, margin: { top: 2000, bottom: MARG, left: MARG, right: MARG, header: 450 } } },
+        headers: { default: new Header({ children: header(cw) }) },
+        footers: { default: new Footer({ children: footer() }) },
+        children: s.children,
+      };
+    }),
+  });
 }
 
 async function save(doc, file) {
@@ -134,4 +157,4 @@ async function save(doc, file) {
   console.log("ok", file);
 }
 
-module.exports = { P, C, H1, H2, H3, B, N, BR, SP, table, cell, makeDoc, portada, save, runs, setOrientation, get CW() { return CW; }, AZUL, VERDE, VERDE_OSC, CLARO, GRIS, INST, DOC, CFG, d };
+module.exports = { makeDocMulti, PageNumber, Header, Footer, P, C, H1, H2, H3, B, N, BR, SP, table, cell, makeDoc, portada, save, runs, setOrientation, get CW() { return CW; }, AZUL, VERDE, VERDE_OSC, CLARO, GRIS, INST, DOC, CFG, d };

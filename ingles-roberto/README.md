@@ -4,7 +4,9 @@ Generadores de los documentos del área de inglés de la Institución Educativa 
 
 | Script | Documento que genera |
 |---|---|
-| `plan.js` | Plan de área de inglés, de Preescolar (Transición) a 11°, con mallas por grado y periodo |
+| `final.js` | **Plan de área final integrado (versión 02 reestructurada)**: capítulos institucionales y malla etnocurricular horizontal. Sin año fijo: sirve para los años siguientes |
+| `plan.js` | Capítulos del plan de área clásico (también lo usa `final.js`) |
+| `propuesta.js` | Propuesta reestructurada: diagnóstico, trayectoria y 36 mallas etnocurriculares (también la usa `final.js`) |
 | `clases.js` | Planeación de clases del II periodo, 6° a 11°, en el formato oficial "Planeación de aprendizaje". Genera un archivo por grado, con 6 clases cada uno |
 | `proyecto.js` | Proyecto de aula "Puerto Rey Speaks English", English Day e instrumentos de evaluación |
 | `planeaciones.js` | Secuencias didácticas por grado y periodo |
