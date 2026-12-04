@@ -1,0 +1,19 @@
+{
+  "institucion": {
+    "nombre": "Institución Educativa Puerto Rey",
+    "lema": "HAGAMOS DE LA ESCUELA EL BIEN DE TODOS",
+    "nit": "806.004.078-6",
+    "dane": "213001000075",
+    "resolucion": "RESOLUCIÓN No. 1754 MAYO 29 DE 2008",
+    "direccion": "Anillo Vial, Corregimiento de la Boquilla"
+  },
+  "docente": {
+    "nombre": "Nombre del docente",
+    "titulo": "Título profesional",
+    "area": "Inglés"
+  },
+  "directivos": {
+    "rector": "Nombre del rector(a)",
+    "coordinador": "Nombre del coordinador(a)"
+  }
+}

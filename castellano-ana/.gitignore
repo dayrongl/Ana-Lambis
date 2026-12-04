@@ -1,0 +1,7 @@
+# Los documentos del plan de área (documentos/ y fuentes/) sí se suben por decisión de la docente.
+# Nunca suba evaluaciones de desempeño, datos de estudiantes, contactos ni la versión privada del prompt.
+*.json
+*.xlsx
+*PRIVADO*
+salida/
+*.doc
