@@ -114,7 +114,11 @@ a = lambda L, *x: [L.extend(i) if isinstance(i, list) else L.append(i) for i in 
 cover = [copy.deepcopy(e) for e in src[0:4]]
 rename(cover[2], "Versión 03 – Reestructurada: plan de área completo y malla etnocurricular")
 rename(cover[3], "Vigencia: desde su aprobación por el Consejo Académico")
-a(s1, cover)
+DOCENTE = "Ana Rosa Lambis Arroyo"
+DANE = "213001000075"
+a(s1, cover, para(""), para("RESPONSABLE DEL ÁREA", bold=True, size=11, center=True),
+  para(DOCENTE.upper(), bold=True, size=14, center=True),
+  para("Docente de Humanidades y Lengua Castellana · Magíster en educación en español y comunicación", size=10, center=True))
 a(s1, H("CONTENIDO"))
 IND = ["Presentación", "1. Identificación institucional", "2. Introducción", "3. Contexto institucional", "4. Justificación", "5. Objetivos",
        "6. Marco legal", "7. Marco teórico", "8. Marco conceptual", "9. Diagnóstico y decisiones de mejora", "10. Enfoque curricular y ejes del área",
@@ -128,6 +132,14 @@ a(s1, para("Este documento integra en una sola versión el Plan de Área v02 (ca
 pres = blk("Presentación"); pres = [rename(pbreak(copy.deepcopy(pres[0])), "PRESENTACIÓN")] + pres[1:]
 a(s1, pres, blk("Alcance e interpretación"))
 ident = blk("IDENTIFICACIÓN INSTITUCIONAL")
+tb = [e for e in ident if e.tag == qn('w:tbl')][0]
+filas = tb.findall(qn('w:tr'))
+for etiqueta, valor in (("Código DANE", DANE), ("Área", "Humanidades y Lengua Castellana"), ("Docente responsable", DOCENTE)):
+    nr = copy.deepcopy(filas[-1]); cs = nr.findall(qn('w:tc'))
+    rename(cs[0], etiqueta); rename(cs[1], valor); tb.append(nr)
+for e in ident:
+    if e.tag == qn('w:p') and txt(e).startswith("Nota de control"):
+        rename(e, "Nota de control: el código DANE de la institución es " + DANE + " (en el documento v02 aparecía con un dígito faltante en el encabezado). Los referentes de Estándar y DBA de esta malla son orientaciones institucionales propuestas, NO citas oficiales; requieren cotejo con los Estándares y DBA del MEN antes de aprobarse.")
 a(s1, rename(pbreak(ident[0]), "1. IDENTIFICACIÓN INSTITUCIONAL"), ident[1:])
 a(s1, H("2. INTRODUCCIÓN"), render(v02("INTRODUCCIÓN")))
 a(s1, H("3. CONTEXTO INSTITUCIONAL"), render(v02("CONTEXTO INSTITUCIONAL")))
@@ -233,7 +245,7 @@ for t in body.iter(qn('w:t')):
 for part in [s.header for s in D.sections] + [s.footer for s in D.sections] + [s.first_page_header for s in D.sections]:
     for p in part._element.iter(qn('w:t')):
         if p.text == "Versión: PROPUESTA": p.text = "Versión: 03 – Reestructurada"
-        p.text = p.text.replace("Vigencia propuesta: 2026", "Vigencia: desde su aprobación")
+        p.text = p.text.replace("Vigencia propuesta: 2026", "Vigencia: desde su aprobación").replace("Código DANE: por verificar", "Código DANE: " + DANE)
         p.text = p.text.replace("Propuesta de reestructuración curricular 2026", "Plan de Área de Humanidades y Lengua Castellana – Versión reestructurada")
 D.core_properties.title = "Plan de Área de Humanidades y Lengua Castellana – Versión reestructurada"
 D.save(OUT)
