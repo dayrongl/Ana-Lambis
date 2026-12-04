@@ -1,0 +1,8 @@
+*.docx
+*.doc
+*.pdf
+*.json
+*.xlsx
+*PRIVADO*
+fuentes/
+salida/
